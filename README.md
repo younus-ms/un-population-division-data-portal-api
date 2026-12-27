@@ -1,5 +1,11 @@
 # سكان الأمم المتحدة: مصر والعالم — تطبيق تحليل يعمل بلا إنترنت
 
+![لقطة من البرنامج / Screenshot](shots/en_s1.png)
+
+**أسئلة يجيبها:** هل يتوقف النمو قبل 2100؟ وأين يختلف التوقع عن الإسقاط؟
+**Questions it answers:** Does growth stop before 2100, and where does the projection part company with the estimate?
+
+
 **المصدر:** بوابة بيانات شعبة السكان بإدارة الشؤون الاقتصادية والاجتماعية بالأمم المتحدة (UN Population Division Data Portal)، التوقعات السكانية في العالم 2024 (World Population Prospects 2024)، مستخرجة من واجهة `https://population.un.org/dataportalapi/` بتاريخ 26 ديسمبر 2026.
 
 **الترخيص كما نشرته الشعبة:** Creative Commons license CC BY 3.0 IGO.
@@ -81,3 +87,17 @@ python3 analyses.py    # full.json -> analyses_partial.json (160 analyses)
 python3 build/build.py # payload + analyses + build/*.js -> index.html
 ```
 Re-download the raw files with `UNPD_TOKEN=<token> python3 fetch.py raw/` (exact URLs in `fetch_urls.txt`).
+
+## لينكس / Linux
+
+```bash
+bash run.sh
+```
+
+البيانات غير مضمّنة هنا، فالسكربت يتأكد من بايثون ويترجم سكربتات البناء ويطبع أمر البناء `python3 scripts/fetch.py` بعد تنزيل البيانات من المصدر.
+
+```bash
+bash run.sh
+```
+
+The data is not included, so the script checks python3, compiles the build scripts and prints the build command `python3 scripts/fetch.py` to run after fetching the data from the source.
